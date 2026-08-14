@@ -1,0 +1,78 @@
+【PLAN】调大模型拆解：走到球那里，抓起来，然后走到桶那里放下，最后原路返回
+
+【计划】来源：大模型
+[
+  {
+    "op": "move_to",
+    "args": {
+      "target": "球"
+    }
+  },
+  {
+    "op": "pick",
+    "args": {
+      "object": "球"
+    }
+  },
+  {
+    "op": "move_to",
+    "args": {
+      "target": "桶"
+    }
+  },
+  {
+    "op": "place",
+    "args": {
+      "target": "桶"
+    }
+  },
+  {
+    "op": "return_home",
+    "args": {}
+  }
+]
+【VALIDATE】通过
+
+【机器人】HTTP https://simcar.chenlongrobot.com clientId=car-fy7d8pzsj
+【感知】上帝视角（--perception 换成带噪感知）
+========================================================================
+执行计划：5 步    起点 pose=(0.000, 0.000, 180.0°)  hasBall=False  arm=idle  grabAvail=False  ball=(0.000, -5.000)
+========================================================================
+
+[第 1/5 步] move_to({"target": "球"})
+    目标 球 → (0.000, -5.000)  来源=state.ballPosition 置信度=1.00
+    goto 第1次：距 55.6cm，up 38.9cm
+  ✓ 已到位，距目标 16.6cm（目标 16.7cm）
+  状态 pose=(0.000, -3.502, 180.0°)  hasBall=False  arm=idle  grabAvail=True  ball=(0.000, -5.000)
+
+[第 2/5 步] pick({"object": "球"})
+  ✓ 抓到了，3.2s 到 holding
+  状态 pose=(0.000, -3.502, 180.0°)  hasBall=True  arm=holding  grabAvail=False  ball=(在夹爪里)
+
+[第 3/5 步] move_to({"target": "桶"})
+    目标 桶 → (0.000, 5.000)  来源=先验常量 置信度=1.00
+    face_to 第1次：偏 -180.0°，right 100.0°（限幅，剩下的下一轮再转）
+    face_to 第2次：偏 -80.0°，right 80.0°
+    goto 第1次：距 94.5cm，up 77.8cm
+    goto 蹭到障碍物但还在走（本轮 77.3cm），继续
+  ✓ 已到位，距目标 17.2cm（目标 16.7cm）
+  状态 pose=(0.000, 3.453, 0.0°)  hasBall=True  arm=holding  grabAvail=False  ball=(在夹爪里)
+
+[第 4/5 步] place({"target": "桶"})
+    起步时就在碰撞中，先倒 15cm 脱离
+    goto 第1次：距 32.2cm，up 15.5cm
+    goto 蹭到障碍物但还在走（本轮 15.0cm），继续
+  ✓ 放下了，2.5s 回 idle；落点距 桶 中心 1.7cm，进了
+  状态 pose=(0.000, 3.453, 0.0°)  hasBall=False  arm=idle  grabAvail=True  ball=(0.000, 4.851)
+
+[第 5/5 步] return_home({})
+    起步时就在碰撞中，先倒 15cm 脱离
+    face_to 第1次：偏 -180.0°，right 100.0°（限幅，剩下的下一轮再转）
+    face_to 第2次：偏 -80.0°，right 80.0°
+    goto 第1次：距 23.4cm，up 23.4cm
+  ✓ 回到起点 0.0cm 内，朝向残差 +0.0°
+  状态 pose=(0.000, -0.000, -180.0°)  hasBall=False  arm=idle  grabAvail=False  ball=(0.000, 4.851)
+
+========================================================================
+结果：5/5 步成功
+========================================================================
