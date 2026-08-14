@@ -1,0 +1,116 @@
+{
+  "base_url": "https://simcar.chenlongrobot.com",
+  "client_id": "car-zezwf1183",
+  "level": "probe",
+  "time": "2026-08-11 17:29:33",
+  "alive": null,
+  "commands_sent": 1,
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "items": [
+    {
+      "title": "A1 /api/car/state 可达",
+      "ok": true,
+      "detail": "958ms",
+      "evidence": {
+        "latency_ms": 958.2
+      }
+    },
+    {
+      "title": "A2 state 字段齐全",
+      "ok": true,
+      "detail": "全在",
+      "evidence": {
+        "missing": [],
+        "raw_state": {
+          "x": 0,
+          "z": 0,
+          "rotation": 3.141592653589793,
+          "velocity": 0,
+          "angularVelocity": 0,
+          "armState": "idle",
+          "hasBall": false,
+          "isColliding": false,
+          "grabAvailable": false,
+          "ballPosition": {
+            "x": 0,
+            "z": -5
+          }
+        }
+      }
+    },
+    {
+      "title": "A3 rotation 归一化情况",
+      "ok": true,
+      "detail": "raw 3.1416 rad (180.0°) → 归一化 -180.0°",
+      "evidence": {
+        "raw": 3.141592653589793,
+        "normalized": -3.141592653589793,
+        "already_normalized": false
+      }
+    },
+    {
+      "title": "A4 球的位置",
+      "ok": true,
+      "detail": "(0.000, -5.000)  距车 56cm  相对车头 +0°",
+      "evidence": {
+        "bucket_xz": [
+          0.0,
+          5.0
+        ],
+        "ball_xz": [
+          0,
+          -5
+        ],
+        "car_to_ball_cm": 55.6,
+        "car_to_ball_deg": 0.0,
+        "ball_to_bucket_cm": 111.1
+      }
+    },
+    {
+      "title": "A5 车与桶的距离",
+      "ok": true,
+      "detail": "56cm  isColliding=False",
+      "evidence": {
+        "car_to_bucket_cm": 55.6,
+        "colliding": false
+      }
+    },
+    {
+      "title": "A6 连续 5 帧位姿是否变化",
+      "ok": true,
+      "detail": "静止",
+      "evidence": {
+        "frames": [
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ]
+        ],
+        "still": true
+      }
+    }
+  ]
+}

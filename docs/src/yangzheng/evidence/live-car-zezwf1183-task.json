@@ -1,0 +1,411 @@
+{
+  "base_url": "https://simcar.chenlongrobot.com",
+  "client_id": "car-zezwf1183",
+  "level": "task",
+  "time": "2026-08-12 13:25:34",
+  "alive": true,
+  "commands_sent": 20,
+  "passed": 16,
+  "failed": 0,
+  "skipped": 3,
+  "items": [
+    {
+      "title": "A1 /api/car/state 可达",
+      "ok": true,
+      "detail": "3203ms",
+      "evidence": {
+        "latency_ms": 3202.7
+      }
+    },
+    {
+      "title": "A2 state 字段齐全",
+      "ok": true,
+      "detail": "全在",
+      "evidence": {
+        "missing": [],
+        "raw_state": {
+          "x": 0,
+          "z": 0,
+          "rotation": 3.141592653589793,
+          "velocity": 0,
+          "angularVelocity": 0,
+          "armState": "idle",
+          "hasBall": false,
+          "isColliding": false,
+          "grabAvailable": false,
+          "ballPosition": {
+            "x": 0,
+            "z": -5
+          }
+        }
+      }
+    },
+    {
+      "title": "A3 rotation 归一化情况",
+      "ok": true,
+      "detail": "raw 3.1416 rad (180.0°) → 归一化 -180.0°",
+      "evidence": {
+        "raw": 3.141592653589793,
+        "normalized": -3.141592653589793,
+        "already_normalized": true
+      }
+    },
+    {
+      "title": "A4 球的位置",
+      "ok": true,
+      "detail": "(0.000, -5.000)  距车 56cm  相对车头 +0°",
+      "evidence": {
+        "bucket_xz": [
+          0.0,
+          5.0
+        ],
+        "ball_xz": [
+          0,
+          -5
+        ],
+        "car_to_ball_cm": 55.6,
+        "car_to_ball_deg": 0.0,
+        "ball_to_bucket_cm": 111.1
+      }
+    },
+    {
+      "title": "A5 车与桶的距离",
+      "ok": true,
+      "detail": "56cm  isColliding=False",
+      "evidence": {
+        "car_to_bucket_cm": 55.6,
+        "colliding": false
+      }
+    },
+    {
+      "title": "A6 连续 5 帧位姿是否变化",
+      "ok": true,
+      "detail": "静止",
+      "evidence": {
+        "frames": [
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ]
+        ],
+        "still": true
+      }
+    },
+    {
+      "title": "B1 命令能让车动起来",
+      "ok": true,
+      "detail": "实际转了 +5.0°（命令 +5°）",
+      "evidence": {
+        "turned_deg": 5.0,
+        "commanded_deg": 5.0
+      }
+    },
+    {
+      "title": "B2 这次位移对得上刚下发的命令",
+      "ok": true,
+      "detail": "命令 +5°，实际 +5.0°",
+      "evidence": {
+        "turned_deg": 5.0,
+        "commanded_deg": 5.0,
+        "mismatch": false
+      }
+    },
+    {
+      "title": "C1 未知 action 也回 success:true",
+      "ok": true,
+      "detail": "接口回 {\"success\": true, \"command\": {\"action\": \"nonsense_xyz_1786504620\"}, \"target\": \"c",
+      "evidence": {
+        "reply": {
+          "success": true,
+          "command": {
+            "action": "nonsense_xyz_1786504620"
+          },
+          "target": "car-zezwf1183"
+        }
+      }
+    },
+    {
+      "title": "D1 right angle=90 转到位",
+      "ok": true,
+      "detail": "实际 90.0°  误差 +0.0°（0.0%）  耗时 3.9s",
+      "evidence": {
+        "commanded": 90.0,
+        "actual": 90.0,
+        "err": 0.0,
+        "err_ratio": 0.0,
+        "started": true,
+        "settled": true,
+        "startup_sec": 2.29,
+        "sec": 3.91
+      }
+    },
+    {
+      "title": "D2 从下发到观测到运动的延迟",
+      "ok": true,
+      "detail": "2.29s",
+      "evidence": {
+        "startup_sec": 2.29
+      }
+    },
+    {
+      "title": "D3 up distance=50 走到位",
+      "ok": true,
+      "detail": "实际 50.0cm  误差 +0.0cm（0.0%）  耗时 50.7s",
+      "evidence": {
+        "commanded": 50.0,
+        "actual": 50.02,
+        "err": 0.02,
+        "err_ratio": 0.0004,
+        "started": true,
+        "settled": true,
+        "startup_sec": 4.4,
+        "sec": 50.75
+      }
+    },
+    {
+      "title": "D4 仿真器标签页像不像在前台",
+      "ok": null,
+      "detail": "直行速率 1.0cm/s（前台约 10）  起步延迟 2.3s（前台 <1s） → 多半在后台掉帧",
+      "evidence": {
+        "rate_cm_s": 0.99,
+        "startup_sec": 2.29,
+        "looks_foreground": false
+      }
+    },
+    {
+      "title": "E1 POST /api/car/reset 是否生效",
+      "ok": null,
+      "detail": "位姿没变，没有回到模板位姿",
+      "evidence": {
+        "before": [
+          4.48452,
+          -0.39234,
+          1.65806
+        ],
+        "after": [
+          4.48452,
+          -0.39234,
+          1.65806
+        ],
+        "changed": false,
+        "back_to_template": false
+      }
+    },
+    {
+      "title": "E2 起步时是否贴着桶（spec 第 2 条）",
+      "ok": null,
+      "detail": "isColliding=False  距桶 78cm",
+      "evidence": {
+        "colliding": false
+      }
+    },
+    {
+      "title": "F1 感知跑通并给出误差基线",
+      "ok": true,
+      "detail": "帧 15  检出率 0.867  raw 均值 5.18cm  est 均值 3.37cm",
+      "evidence": {
+        "ticks": 15,
+        "raw": {
+          "n": 13,
+          "mean_cm": 5.18,
+          "max_cm": 14.32
+        },
+        "est": {
+          "n": 13,
+          "mean_cm": 3.37,
+          "max_cm": 9.02
+        },
+        "detect_rate": 0.867,
+        "dropped_frames": 0
+      }
+    },
+    {
+      "title": "G1 五步全部成功",
+      "ok": true,
+      "detail": "5/5 步",
+      "evidence": {
+        "records": [
+          {
+            "step": 1,
+            "op": "move_to",
+            "success": true,
+            "detail": "已到位，距目标 17.8cm（目标 16.7cm）",
+            "evidence": {
+              "iters": 2,
+              "dist_cm": 17.83,
+              "stop_cm": 16.67,
+              "history": [
+                71.44,
+                17.83
+              ],
+              "escape": {
+                "needed": false
+              },
+              "target": "球",
+              "target_xz": [
+                0,
+                -5
+              ],
+              "source": "state.ballPosition",
+              "conf": 1.0,
+              "pose": [
+                1.119,
+                -3.85,
+                -2.37
+              ]
+            }
+          },
+          {
+            "step": 2,
+            "op": "pick",
+            "success": true,
+            "detail": "抓到了，6.1s 到 holding",
+            "evidence": {
+              "arm_state": "holding",
+              "has_ball": true,
+              "sec": 6.06,
+              "object": "球"
+            }
+          },
+          {
+            "step": 3,
+            "op": "move_to",
+            "success": true,
+            "detail": "已到位，距目标 16.7cm（目标 16.7cm）",
+            "evidence": {
+              "iters": 2,
+              "dist_cm": 16.66,
+              "stop_cm": 16.67,
+              "history": [
+                99.85,
+                16.66
+              ],
+              "escape": {
+                "needed": false
+              },
+              "target": "桶",
+              "target_xz": [
+                0.0,
+                5.0
+              ],
+              "source": "先验常量",
+              "conf": 1.0,
+              "pose": [
+                0.175,
+                3.511,
+                -0.117
+              ]
+            }
+          },
+          {
+            "step": 4,
+            "op": "place",
+            "success": true,
+            "detail": "放下了，1.6s 回 idle；落点距 桶 中心 1.1cm，进了",
+            "evidence": {
+              "arm_state": "idle",
+              "has_ball": false,
+              "ball_xz": [
+                0.012,
+                4.899
+              ],
+              "sec": 1.57,
+              "target": "桶",
+              "miss_cm": 1.1,
+              "target_radius_cm": 3.3,
+              "inside_target": true,
+              "approach": {
+                "iters": 1,
+                "dist_cm": 16.66,
+                "stop_cm": 16.67,
+                "history": [
+                  16.66
+                ],
+                "escape": {
+                  "needed": false
+                }
+              }
+            }
+          },
+          {
+            "step": 5,
+            "op": "return_home",
+            "success": true,
+            "detail": "回到起点 0.0cm 内，朝向残差 +0.0°",
+            "evidence": {
+              "home": [
+                4.485,
+                -0.392,
+                -0.694
+              ],
+              "back_cm": 0.0,
+              "heading_err_deg": 0.0,
+              "turn": {
+                "iters": 2,
+                "heading_err_deg": 0.0,
+                "history": [
+                  -171.91,
+                  -71.91,
+                  0.0
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "G2 球真的进桶了（上帝视角核落点）",
+      "ok": true,
+      "detail": "落点距桶心 1.1cm（桶半径 3.3cm）",
+      "evidence": {
+        "miss_cm": 1.1,
+        "radius_cm": 3.3
+      }
+    },
+    {
+      "title": "G3 回到起点且朝向达标",
+      "ok": true,
+      "detail": "距起点 0.0cm  朝向残差 0.0°",
+      "evidence": {
+        "home": [
+          4.485,
+          -0.392,
+          -0.694
+        ],
+        "back_cm": 0.0,
+        "heading_err_deg": 0.0,
+        "turn": {
+          "iters": 2,
+          "heading_err_deg": 0.0,
+          "history": [
+            -171.91,
+            -71.91,
+            0.0
+          ]
+        }
+      }
+    }
+  ]
+}

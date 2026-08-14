@@ -1,0 +1,224 @@
+{
+  "base_url": "https://simcar.chenlongrobot.com",
+  "client_id": "car-zezwf1183",
+  "level": "motion",
+  "time": "2026-08-11 17:36:17",
+  "alive": true,
+  "commands_sent": 6,
+  "passed": 13,
+  "failed": 0,
+  "skipped": 2,
+  "items": [
+    {
+      "title": "A1 /api/car/state 可达",
+      "ok": true,
+      "detail": "19653ms",
+      "evidence": {
+        "latency_ms": 19652.6
+      }
+    },
+    {
+      "title": "A2 state 字段齐全",
+      "ok": true,
+      "detail": "全在",
+      "evidence": {
+        "missing": [],
+        "raw_state": {
+          "x": 0,
+          "z": 0,
+          "rotation": 3.141592653589793,
+          "velocity": 0,
+          "angularVelocity": 0,
+          "armState": "idle",
+          "hasBall": false,
+          "isColliding": false,
+          "grabAvailable": false,
+          "ballPosition": {
+            "x": 0,
+            "z": -5
+          }
+        }
+      }
+    },
+    {
+      "title": "A3 rotation 归一化情况",
+      "ok": true,
+      "detail": "raw 3.1416 rad (180.0°) → 归一化 -180.0°",
+      "evidence": {
+        "raw": 3.141592653589793,
+        "normalized": -3.141592653589793,
+        "already_normalized": true
+      }
+    },
+    {
+      "title": "A4 球的位置",
+      "ok": true,
+      "detail": "(0.000, -5.000)  距车 56cm  相对车头 +0°",
+      "evidence": {
+        "bucket_xz": [
+          0.0,
+          5.0
+        ],
+        "ball_xz": [
+          0,
+          -5
+        ],
+        "car_to_ball_cm": 55.6,
+        "car_to_ball_deg": 0.0,
+        "ball_to_bucket_cm": 111.1
+      }
+    },
+    {
+      "title": "A5 车与桶的距离",
+      "ok": true,
+      "detail": "56cm  isColliding=False",
+      "evidence": {
+        "car_to_bucket_cm": 55.6,
+        "colliding": false
+      }
+    },
+    {
+      "title": "A6 连续 5 帧位姿是否变化",
+      "ok": true,
+      "detail": "静止",
+      "evidence": {
+        "frames": [
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ]
+        ],
+        "still": true
+      }
+    },
+    {
+      "title": "B1 命令能让车动起来",
+      "ok": true,
+      "detail": "实际转了 +5.0°（命令 +5°）",
+      "evidence": {
+        "turned_deg": 5.0,
+        "commanded_deg": 5.0
+      }
+    },
+    {
+      "title": "C1 未知 action 也回 success:true",
+      "ok": true,
+      "detail": "接口回 {\"success\": true, \"command\": {\"action\": \"nonsense_xyz_1786433573\"}, \"target\": \"c",
+      "evidence": {
+        "reply": {
+          "success": true,
+          "command": {
+            "action": "nonsense_xyz_1786433573"
+          },
+          "target": "car-zezwf1183"
+        }
+      }
+    },
+    {
+      "title": "D1 right angle=90 自停",
+      "ok": true,
+      "detail": "实际 -90.0°  误差 +0.0°（0.0%）  耗时 8.7s",
+      "evidence": {
+        "turned_deg": -90.0,
+        "err_deg": 0.0,
+        "sec": 8.71,
+        "settled": true
+      }
+    },
+    {
+      "title": "D2 从下发到观测到运动的延迟",
+      "ok": true,
+      "detail": "6.44s",
+      "evidence": {
+        "startup_sec": 6.44
+      }
+    },
+    {
+      "title": "D3 up distance=50 自停",
+      "ok": true,
+      "detail": "实际 0.0cm  误差 -50.0cm（100.0%）  耗时 5.8s  速率 0.0cm/s",
+      "evidence": {
+        "moved_cm": 0.0,
+        "err_cm": -50.0,
+        "sec": 5.77,
+        "rate_cm_s": 0.0,
+        "settled": true
+      }
+    },
+    {
+      "title": "D4 单次开环够不够准",
+      "ok": true,
+      "detail": "转向误差 100.0% 量级 → 必须写闭环",
+      "evidence": {
+        "open_loop_err_cm": -50.0
+      }
+    },
+    {
+      "title": "E1 POST /api/car/reset 是否生效",
+      "ok": null,
+      "detail": "位姿没变，回到了模板位姿 (0,0,180°)",
+      "evidence": {
+        "before": [
+          0,
+          0,
+          3.14159
+        ],
+        "after": [
+          0,
+          0,
+          3.14159
+        ],
+        "changed": false,
+        "back_to_template": true
+      }
+    },
+    {
+      "title": "E2 起步时是否贴着桶（spec 第 2 条）",
+      "ok": null,
+      "detail": "isColliding=False  距桶 56cm",
+      "evidence": {
+        "colliding": false
+      }
+    },
+    {
+      "title": "F1 感知跑通并给出误差基线",
+      "ok": true,
+      "detail": "帧 15  检出率 1.0  raw 均值 2.45cm  est 均值 2.45cm",
+      "evidence": {
+        "ticks": 15,
+        "raw": {
+          "n": 1,
+          "mean_cm": 2.45,
+          "max_cm": 2.45
+        },
+        "est": {
+          "n": 1,
+          "mean_cm": 2.45,
+          "max_cm": 2.45
+        },
+        "detect_rate": 1.0
+      }
+    }
+  ]
+}

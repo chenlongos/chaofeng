@@ -41,4 +41,8 @@
   - [杨铮](./yangzheng/README.md)
     - [第2周](./yangzheng/周报/第2周-2026-07-14~2026-07-19.md)
     - [第4周 (08-08~08-14)](./yangzheng/周报/第4周-2026-08-08~2026-08-14.md)
+    - [第5周 (08-08~08-14) SimCar 实机层](./yangzheng/周报/第5周-2026-08-08~2026-08-14.md)
+      - [代码审查与离线测试](./yangzheng/week5-review-report.md)
+      - [真机测试轮](./yangzheng/week5-live-test-report.md)
+      - [原始日志](./yangzheng/week5-test-logs.md)
     - [工作日志：Octos 最小工具闭环与目录验收](./yangzheng/工作日志/01-Octos最小工具闭环与目录验收-2026-07-19.md)
