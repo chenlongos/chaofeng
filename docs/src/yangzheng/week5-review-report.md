@@ -206,6 +206,10 @@ move_to 球 → success = True | 已到位，距目标 16.7cm（目标 16.7cm）
   真机上那七个坑的修复代码，这次都**没有执行到**。
 - **`--planner llm` / `run_sim.py --goal` 没跑**：环境里一个 LLM 密钥都没有，
   详见 §3.7。`reports/README.md` 里「llm 相关结论一律按未测算」的说法依然成立。
+  > **补记 2026-08-14**：密钥已配（DeepSeek `deepseek-v4-pro`），这一条**已不再成立**。
+  > 20 条基准 raw/final 20/20、绑定 16/16、零解析失败、零修复轮；
+  > 真机也用模型出的计划跑通了五步。详见 `week5-weekly-report.md` §3.6。
+  > 本节保留原文不改，因为它记录的是 08-11 审查当时的事实。
 - **`check.py` 跑不了**：见 §4.4。
 
 ### 3.4 复现方式
@@ -293,6 +297,11 @@ uv run --python 3.12 --no-project python run_sim.py --demo --dry-run
 环境里也搜不到任何其他含 `LLM` / `API` / `MODEL` 的变量名。
 所以 **llm 链路这次仍然是零覆盖**，只有 `tools/llm_offline_check.py`
 用手写的"模型输出"覆盖了解析→校验→修复→执行这一段。
+
+> **补记 2026-08-14**：上表是 08-11 的状态。密钥已于 08-14 配好，写在
+> `robot-octos-demo/.env`（已被 `.gitignore` 排除，不进仓库）：
+> `LLM_BASE_URL=https://api.deepseek.com`、`LLM_MODEL=deepseek-v4-pro`。
+> 代码一行未改——DeepSeek 走的就是标准 OpenAI 兼容 `/chat/completions`。
 
 要跑真模型，补上这两个再重跑（密钥别写进仓库）：
 
@@ -397,8 +406,9 @@ reset 不生效、起步就贴着桶、掉帧慢十倍、恰好 180° 的转向�
 
 1. 补掉 §2.1（`place` 目标不认识时不许判成功）和 §2.2（`turn_by` 没动别报成功），
    并把这两条写进 `fault_check.py` 当第七、第八考区；
-2. 配好 `LLM_BASE_URL` / `LLM_API_KEY`，用新口径重跑 20 条基准，
-   把 `reports/README.md` 里那三个「不要引用」撤掉；
+2. ~~配好 `LLM_BASE_URL` / `LLM_API_KEY`，用新口径重跑 20 条基准~~
+   —— **08-14 已完成**，`bench-llm.json` 的「不要引用」已撤。
+   剩 `bench-llm-repeat3.json` 仍是旧口径，需单独重跑三轮；
 3. 真机再跑一轮，重点验这次没执行到的 `HttpTransport` 重试路径，
    顺便用 `tools/calib.py --mode live` 把 `fakesim` 那两个动力学系数标定回来；
 4. 处理 §4.4 的 `check.py`（删掉或用标准库重写进 `tools/`）；
