@@ -72,7 +72,10 @@ python3 tools/live_check.py --client-id 随便填 --mode fake --level task
 所以 `motion` / `task` 两档一律先过门禁：发一条 `left angle=5`，看位姿动不动。
 门禁不过就退出码 2 走人，**不把后面的检查判成失败**。
 
-### 3.2 三档 21 项
+### 3.2 三档最多 19 项
+
+三个档位逐级累加：`probe` 6 项、`motion` 16 项、`task` 19 项，计数直接对应
+JSON `items`。`D4/E1/E2` 是环境观察项，记为未判定，不进入通过率。
 
 | 档 | 项 | 判据 |
 |---|---|---|
@@ -200,9 +203,9 @@ D 段跑完，车头正朝着空地。F 段接着采 15 帧，球和桶全都在
 
 | 轮次 | 门禁 | 结果 |
 |---|---|---|
-| 08-11 17:31 | ✅ 过 | 转向准，直行 0cm，起步 6.44s。**D3 那个 ✓ 是假绿**（§4.1） |
+| 08-11 17:36 | ✅ 过 | 转向准，直行 0cm，起步 6.44s。**D3 那个 ✓ 是假绿**（§4.1） |
 | 08-11 17:47 | ✅ 过（**命令 +5° 实际 -80°**） | 转向/直行 20s 内没动；F 段网络超时崩了（§4.5） |
-| 08-11 17:55 | ❌ 25s 无反应 | 退出码 2，motion 档没执行 |
+| 08-11 17:55 | ❌ 25s 无反应 | 当时的控制台记录；没有可一一对应的 JSON，不能当作已归档原始证据 |
 | 08-12 13:00 | ✅ 过 | 标定全过；**E1 判出结果了** |
 | 08-12 13:05 | ✅ 过 | **F1 假红**（§4.6） |
 | 08-12 13:10 | ✅ 过 | 13/0/3，F1 修复后正常出基线 ← 留档的那份 |
@@ -299,12 +302,20 @@ D 段跑完，车头正朝着空地。F 段接着采 15 帧，球和桶全都在
 
 | 文件 | 是什么 |
 |---|---|
-| `reports/evidence/live-car-zezwf1183-task.json` | **完整任务档，16/0/3，五步全成** ← 这轮的主要成果 |
-| `reports/evidence/live-car-zezwf1183-motion.json` | 运动档最终一轮，13/0/3 |
-| `reports/evidence/live-car-zezwf1183-probe.json` | 只读档，6/6 |
-| `reports/evidence/live-car-zezwf1183-motion-1731-OLD-CRITERIA.json` | 08-11 17:31 那轮。**D3 那个 ✓ 是 §4.1 的假绿**，判据修复前的产物，留着当反面证据 |
-| `reports/evidence/live-car-zezwf1183-motion-1755.json` | 08-11 17:55 门禁未过，alive=false |
-| `reports/evidence/live-selftest-fake.json` | 替身自检，16/0/3 |
+| `evidence/live-car-zezwf1183-task.json` | **完整任务档，16/0/3，五步全成** ← 这轮的主要成果 |
+| `evidence/live-car-zezwf1183-motion.json` | 运动档最终一轮，13/0/3 |
+| `evidence/live-car-zezwf1183-probe.json` | 只读档，6/6 |
+| `evidence/live-car-zezwf1183-motion-1731-OLD-CRITERIA.json` | 旧文件名保留；JSON 写入时间为 08-11 17:36:17。**D3 那个 ✓ 是 §4.1 的假绿**，作为判据修复前的反面证据 |
+| `evidence/live-car-zezwf1183-motion-1755.json` | 文件名与时间不一致：JSON 写入时间为 08-12 12:39:55，内容确为 `alive=false`、6 通过/1 失败。疑似同名文件被后续门禁失败轮覆盖，**不能据此证明它就是 08-11 17:55 那轮** |
+| `evidence/live-selftest-fake.json` | 替身自检原始证据，16/0/3；不构成真机结论 |
+
+旧 JSON 的 `time` 是写文件时间，不是运行开始时间，文件名又是人工输入，程序没有
+校验二者。后续生成器已改为同时记录 `run_started_at` 和 `written_at`，报告按字段
+对应轮次，不再从 `--out` 文件名推断时间。
+
+`commands_sent` 统计 transport 层所有控制请求，包括门禁、未知 action 探针和
+收尾 `stop`，不是有效运动命令数。旧 probe JSON 中的 1 是旧版 `finally` 发出的
+`stop`；修复后 probe 自检为 6/0/0、`commands_sent=0`。
 
 ---
 
