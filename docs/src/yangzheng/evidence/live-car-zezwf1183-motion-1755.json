@@ -1,0 +1,129 @@
+{
+  "base_url": "https://simcar.chenlongrobot.com",
+  "client_id": "car-zezwf1183",
+  "level": "motion",
+  "time": "2026-08-12 12:39:55",
+  "alive": false,
+  "commands_sent": 2,
+  "passed": 6,
+  "failed": 1,
+  "skipped": 0,
+  "items": [
+    {
+      "title": "A1 /api/car/state 可达",
+      "ok": true,
+      "detail": "2427ms",
+      "evidence": {
+        "latency_ms": 2427.3
+      }
+    },
+    {
+      "title": "A2 state 字段齐全",
+      "ok": true,
+      "detail": "全在",
+      "evidence": {
+        "missing": [],
+        "raw_state": {
+          "x": 0,
+          "z": 0,
+          "rotation": 3.141592653589793,
+          "velocity": 0,
+          "angularVelocity": 0,
+          "armState": "idle",
+          "hasBall": false,
+          "isColliding": false,
+          "grabAvailable": false,
+          "ballPosition": {
+            "x": 0,
+            "z": -5
+          }
+        }
+      }
+    },
+    {
+      "title": "A3 rotation 归一化情况",
+      "ok": true,
+      "detail": "raw 3.1416 rad (180.0°) → 归一化 -180.0°",
+      "evidence": {
+        "raw": 3.141592653589793,
+        "normalized": -3.141592653589793,
+        "already_normalized": true
+      }
+    },
+    {
+      "title": "A4 球的位置",
+      "ok": true,
+      "detail": "(0.000, -5.000)  距车 56cm  相对车头 +0°",
+      "evidence": {
+        "bucket_xz": [
+          0.0,
+          5.0
+        ],
+        "ball_xz": [
+          0,
+          -5
+        ],
+        "car_to_ball_cm": 55.6,
+        "car_to_ball_deg": 0.0,
+        "ball_to_bucket_cm": 111.1
+      }
+    },
+    {
+      "title": "A5 车与桶的距离",
+      "ok": true,
+      "detail": "56cm  isColliding=False",
+      "evidence": {
+        "car_to_bucket_cm": 55.6,
+        "colliding": false
+      }
+    },
+    {
+      "title": "A6 连续 5 帧位姿是否变化",
+      "ok": true,
+      "detail": "静止",
+      "evidence": {
+        "frames": [
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ],
+          [
+            0,
+            0,
+            3.14159
+          ]
+        ],
+        "still": true
+      }
+    },
+    {
+      "title": "B1 命令能让车动起来",
+      "ok": false,
+      "detail": "25s 内位姿没有任何变化 —— 页面没连上，或者仿真器标签页不在前台",
+      "evidence": {
+        "before": [
+          0,
+          0,
+          3.14159
+        ],
+        "waited_sec": 25.0
+      }
+    }
+  ]
+}
